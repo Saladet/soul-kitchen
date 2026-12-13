@@ -13,7 +13,7 @@ const $=q=>document.querySelector(q),esc=x=>String(x).replaceAll('&','&amp;').re
 const names=['Menú','Compra','Recetas'],week=[1,2,3,4,5,6,0],letters='DLMXJVS'
 const sketch=i=>'<img class="sketch '+(i===6?'phoneSketch':'')+'" src="ink/'+i+'.webp" alt="">'
 const demo=new URLSearchParams(location.search).get('demo')==='1'
-const cloud=demo?null:await import('./nube.js?v=28')
+const cloud=demo?null:await import('./nube.js?v=29')
 const key=cloud?.key
 const accountLink=()=>demo?'':b(cloud.owner()?'Compartir el menú y ver mi cuenta':'Mi cuenta e invitaciones',()=>location.assign('./?ajustes=1'),'choice')
 let coach=-1,hideDone=false,basicsOpen=false,installBack=0,lock=null,locking=false,sound,alerted=false
@@ -158,7 +158,6 @@ function home(){
  line('rules','Reparto semanal','Pescado, carne, legumbres, huevo y caprichos')+
  line('special','Plato especial',s.special==null?(s.days.length===7?'Domingo':'Desactivado'):s.special<0?'Desactivado':capital(DIAS[s.special]))+
  b('Rehacer el menú actual',()=>go('redo'),'primary')+
- '<h2>Aspecto</h2>'+pick('Dibujo junto a Soul Kitchen',()=>{s.logo=!s.logo;save();render()},s.logo===true)+
  '<h2>Ayuda</h2>'+b('Repetir la visita guiada',startTour,'choice')+b('Instalar en el móvil',()=>{installBack='home';go('install')},'choice')
 }
 function apply(){
@@ -189,7 +188,7 @@ function wizard(){
  }
  return h+next(i<4?'Continuar':s.menu?'Sustituir el menú y recalcular la compra':'Preparar mi menú',()=>{if(i<4)return go(pages[i+1]);if(!$('#start').reportValidity()||!$('#start').value)return;d.start=$('#start').value;batch='';d.menu=plan({...d,exclude:avoidList(d)});d.checks={};firstMenu()},!d.days.length||i===2&&!d.people.length)+(i===3&&!avoidList(d).length?b('Saltar este paso',()=>go('buy'),'skip'):'')+(i?b('Atrás',()=>go(pages[i-1])):s.menu?b('Cancelar',()=>go(0)):'<p class="hint">Podrás cambiar los días en «Mi casa».</p>')
 }
-import {grandes} from './fotos.js?v=28'
+import {grandes} from './fotos.js?v=29'
 function photo(r,c=''){
  if(r.custom)return '<img class="food '+c+'" loading="lazy" referrerpolicy="no-referrer" data-backup="ink/7.webp" src="'+esc(r.foto||'ink/7.webp')+'" alt="">'
  const large=c&&grandes.has(r.id)
@@ -286,7 +285,7 @@ function render(){
  actions=[]
  let landing=['welcome','ready','preparing','invite','install'].includes(page)
  let wizardMode=landing||['rules','special','days','types','people','avoid','buy'].includes(page)
- const brand='<div class="brand">'+(s.logo===true?'<img class="mark" src="chef.webp?v=4" alt="">':'')+'Soul Kitchen</div>'
+ const brand='<div class="brand"><img class="mark" src="chef.webp?v=4" alt="">Soul Kitchen</div>'
  $('header').innerHTML=wizardMode?brand:b('Semana',()=>go('week'),'hint')+brand+b('Mi casa',()=>go('home'),'hint')
  $('nav').hidden=wizardMode;$('nav').style.display=wizardMode?'none':'flex'
  $('nav').innerHTML=join(names,(t,i)=>b(t,()=>go(i),page===i?'on':''))

@@ -1,4 +1,4 @@
-import {ofrecerInstalacion} from './instalar.js?v=28'
+import {ofrecerInstalacion} from './instalar.js?v=29'
 import {createClient} from './sdk.js'
 const [endpoint,apikey]=['https://kptsccirfoznkhqmtbvs.supabase.co','sb_publishable_zPHeEyrDuYIGRDKgkd1PJQ_FrgVH8g6']
 const client=createClient(endpoint,apikey,{auth:{storageKey:'sk-session',detectSessionInUrl:true}})
@@ -48,7 +48,7 @@ if(account){
  }
  document.querySelectorAll('style').forEach(el=>el.remove())
  document.body.innerHTML=`<style>body{margin:0 auto;padding:clamp(28px,6svh,64px) 6vw 36px;max-width:400px;color:#192e48;font:17px/1.5 system-ui;overflow-wrap:anywhere}header,h1{font:30px Georgia}header{text-align:center;margin-bottom:clamp(24px,6svh,64px);font-size:23px}input,button,a{display:block;width:100%;padding:14px;box-sizing:border-box;font:inherit;margin:12px auto;border:1px solid #bec9d0;border-radius:4px;color:inherit}button,a{background:#192e48;color:white;border:0;text-align:center;text-decoration:none}.plain,#cancel{background:none;color:inherit}h1{font-size:clamp(30px,8.2vw,37px);letter-spacing:-.025em;line-height:1.12;margin:0 0 16px}p{margin:0 0 24px}label{font-size:15px}input{font-size:17px;margin:6px auto 16px}button{cursor:pointer}button:disabled{opacity:.6}button:focus-visible,input:focus-visible{outline:2px solid #486387;outline-offset:3px}.ink{display:block;width:94px;height:86px;object-fit:contain;margin:0 auto 30px}.fine{font-size:15px;color:#425874;line-height:1.5}button.plain,a.plain{font-size:15px;text-decoration:underline;text-underline-offset:4px}#email{font-size:16px;color:#425874}[role=status]{font-size:16px}details{margin-top:22px}#send{margin-top:18px}</style>
-<header>Soul Kitchen</header><main>Abriendo tu cuenta…</main>`
+<header><img src="./chef.webp?v=4" width="23" height="34" style="vertical-align:middle;margin-right:6px;opacity:.85" alt="">Soul Kitchen</header><main>Abriendo tu cuenta…</main>`
  const box=document.querySelector('main')
  const show=html=>box.innerHTML=html+'<p role="status"></p>'
  const say=t=>box.querySelector('[role=status]').textContent=t

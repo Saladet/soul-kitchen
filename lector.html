@@ -1,0 +1,11 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Configurar lector · Soul Kitchen</title><style>body{font:17px/1.5 system-ui;color:#192e48;margin:5vh auto;padding:20px;max-width:540px}h1{font:32px Georgia}a,button{display:block;color:white;background:#192e48;font:inherit;border:0;text-align:center;padding:12px;width:100%;box-sizing:border-box;margin:16px 0;border-radius:4px}textarea{width:100%;height:100px}</style>
+<h1>Activar el lector de recetas</h1>
+<p>Solo para quien administra el proyecto de Supabase. Se hace una vez.</p>
+<p>1. Copia el código de la función. Solo permite leer páginas de cocina incluidas en la lista y comprueba la sesión de cada usuario.</p>
+<button disabled>Copiar código</button><textarea readonly aria-label="Código de la función"></textarea>
+<p>2. Abre Edge Functions y elige «Deploy a new function» y «Via Editor».</p>
+<a target="_blank" rel="noopener" href="https://supabase.com/dashboard/project/kptsccirfoznkhqmtbvs/functions">Abrir Edge Functions</a>
+<p>3. Sustituye todo el contenido de index.ts por el código copiado. Ponle el nombre <strong>leer-receta</strong> y pulsa «Deploy function».</p>
+<p>4. Si el servidor devuelve un error de JWT por la firma del proyecto, revisa «Verify JWT with legacy secret». Esta función valida al usuario directamente con Supabase Auth.</p>
+<p>5. En Soul Kitchen entra con correo y prueba «Recetas», «Guardar una receta» con un enlace de Directo al Paladar.</p>
+<script>const b=document.querySelector('button'),t=document.querySelector('textarea');fetch('./leer-receta.txt').then(r=>r.text()).then(s=>{if(s.includes('Deno.serve')){t.value=s;b.disabled=false}});b.onclick=async()=>{try{await navigator.clipboard.writeText(t.value);b.textContent='Código copiado'}catch{t.select();b.textContent='Pulsa Copiar en el texto seleccionado'}}</script></html>

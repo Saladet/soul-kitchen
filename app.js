@@ -13,7 +13,7 @@ const $=q=>document.querySelector(q),esc=x=>String(x).replaceAll('&','&amp;').re
 const names=['Menú','Compra','Recetas'],week=[1,2,3,4,5,6,0],letters='DLMXJVS'
 const sketch=i=>'<img class="sketch '+(i===6?'phoneSketch':'')+'" src="ink/'+i+'.webp" alt="">'
 const demo=new URLSearchParams(location.search).get('demo')==='1'
-const cloud=demo?null:await import('./nube.js?v=27')
+const cloud=demo?null:await import('./nube.js?v=28')
 const key=cloud?.key
 const accountLink=()=>demo?'':b(cloud.owner()?'Compartir el menú y ver mi cuenta':'Mi cuenta e invitaciones',()=>location.assign('./?ajustes=1'),'choice')
 let coach=-1,hideDone=false,basicsOpen=false,installBack=0,lock=null,locking=false,sound,alerted=false
@@ -44,7 +44,7 @@ const hints=[
 function startTour(){coach=0;go(0)}
 function exitTour(){
  coach=-1;document.querySelector('.tour')?.remove();document.querySelector('.lit')?.classList.remove('lit');document.body.classList.remove('guided')
- if(!s.installSeen&&!standalone()){s.installSeen=true;save();go('invite')}else go(0)
+ go(0)
 }
 function tour(){
  document.querySelector('.tour')?.remove();document.querySelector('.lit')?.classList.remove('lit')
@@ -189,7 +189,7 @@ function wizard(){
  }
  return h+next(i<4?'Continuar':s.menu?'Sustituir el menú y recalcular la compra':'Preparar mi menú',()=>{if(i<4)return go(pages[i+1]);if(!$('#start').reportValidity()||!$('#start').value)return;d.start=$('#start').value;batch='';d.menu=plan({...d,exclude:avoidList(d)});d.checks={};firstMenu()},!d.days.length||i===2&&!d.people.length)+(i===3&&!avoidList(d).length?b('Saltar este paso',()=>go('buy'),'skip'):'')+(i?b('Atrás',()=>go(pages[i-1])):s.menu?b('Cancelar',()=>go(0)):'<p class="hint">Podrás cambiar los días en «Mi casa».</p>')
 }
-import {grandes} from './fotos.js?v=27'
+import {grandes} from './fotos.js?v=28'
 function photo(r,c=''){
  if(r.custom)return '<img class="food '+c+'" loading="lazy" referrerpolicy="no-referrer" data-backup="ink/7.webp" src="'+esc(r.foto||'ink/7.webp')+'" alt="">'
  const large=c&&grandes.has(r.id)

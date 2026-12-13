@@ -1,7 +1,7 @@
-const name='soul-kitchen-static-27'
-const files=["./guardar.js","./extraer.js","./fotos.js?v=27","./sdk.js","./nube.js?v=27","./inicio.js?v=27",...Array.from({length:9},(_,i)=>'./ink/'+i+'.webp'),'./','./app.js?v=27','./model.js?v=8','./data.json?v=11','./chef.webp?v=4','./basket.png','./icon192.png','./icon512.png','./manifest.webmanifest',...['cantidades','elegir','fechas','generar','importar','lista','raciones','reglas','restricciones','semanas','valoraciones'].map(x=>'./logic/'+x+'.js')]
+const name='soul-kitchen-static-28'
+const files=["./instalar.js?v=28","./guardar.js","./extraer.js","./fotos.js?v=28","./sdk.js","./nube.js?v=28","./inicio.js?v=28",...Array.from({length:9},(_,i)=>'./ink/'+i+'.webp'),'./','./app.js?v=28','./model.js?v=8','./data.json?v=11','./chef.webp?v=4','./basket.png','./icon192.png','./icon512.png','./manifest.webmanifest',...['cantidades','elegir','fechas','generar','importar','lista','raciones','reglas','restricciones','semanas','valoraciones'].map(x=>'./logic/'+x+'.js')]
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
-self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('soul-kitchen-static-26')])))
+self.addEventListener('activate',e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('soul-kitchen-static-27')])))
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url)
  if(u.origin!==location.origin||e.request.method!=='GET')return

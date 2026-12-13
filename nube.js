@@ -1,3 +1,4 @@
+import {ofrecerInstalacion} from './instalar.js?v=28'
 import {createClient} from './sdk.js'
 const [endpoint,apikey]=['https://kptsccirfoznkhqmtbvs.supabase.co','sb_publishable_zPHeEyrDuYIGRDKgkd1PJQ_FrgVH8g6']
 const client=createClient(endpoint,apikey,{auth:{storageKey:'sk-session',detectSessionInUrl:true}})
@@ -67,7 +68,8 @@ if(account){
  const gift=!code&&location.hash==='#laura'
  const lead=code?'Te han invitado a compartir el menú':gift?'Hola, Laura':'Vuestro menú semanal'
  const copy=code?'Escribe tu propio correo para unirte. Verás el menú y la lista de la compra que ya tenéis en casa.':gift?'Te he preparado esto para que tengas que preguntarte un poquito menos qué comemos hoy. Aquí podéis organizar la semana y compartir la compra.':'Organiza las comidas de la semana y comparte la lista de la compra en casa.'
- show('<img class="ink" src="./ink/7.webp" alt=""><h1>'+lead+'</h1><p>'+copy+'</p><form><label>Tu correo electrónico<input id="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nombre@ejemplo.com" required></label><p class="fine">Te enviaremos un código para entrar o crear tu cuenta sin contraseña.</p><button id="send" type="submit">Enviarme el código</button></form>')
+ const ofrecida=!code&&!settings&&!location.search.includes('cuenta=')&&await ofrecerInstalacion(box,lead,copy)
+ show('<img class="ink" src="./ink/7.webp" alt=""><h1>'+(ofrecida?'Vamos a empezar':lead)+'</h1>'+(ofrecida?'':'<p>'+copy+'</p>')+'<form><label>Tu correo electrónico<input id="mail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nombre@ejemplo.com" required></label><p class="fine">Te enviaremos un código para entrar o crear tu cuenta sin contraseña.</p><button id="send" type="submit">Enviarme el código</button></form>')
  const form=box.querySelector('form'),input=box.querySelector('#mail'),send=box.querySelector('#send')
  form.onsubmit=async e=>{
  e.preventDefault()
@@ -125,7 +127,12 @@ if(account){
  })
  }else if(code){
  area.innerHTML='<p>Al unirte verás el menú que ya está preparado. Los cambios que hagáis en la compra se verán en ambos móviles.</p><button id="join">Unirme y ver el menú</button>'
- action('join',async()=>{try{enter(await rpc('unir',{codigo:code}))}catch{say('No hemos podido abrir la invitación. Comprueba si ha caducado.')}})
+ action('join',async()=>{try{
+ const unido=await rpc('unir',{codigo:code})
+ adopt(unido);L.removeItem('sk-invite')
+ await ofrecerInstalacion(box,'Ya estás en casa','Ya compartís el menú y la lista de la compra.',true)
+ location.replace('./')
+ }catch{say('No hemos podido abrir la invitación. Comprueba si ha caducado.')}})
  }else{
  const local=JSON.parse(L.getItem('soul-kitchen-prueba-1')||'null')
  area.innerHTML='<p>Elige los días que cocináis y qué preferís comer. Cuando tengas el menú, podrás invitar a otra persona desde «Mi casa».</p><button id="new">Preparar mi primer menú</button>'+(local?.menu?'<button id="use">Recuperar el menú de este móvil</button>':'')
